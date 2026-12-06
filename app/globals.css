@@ -1,26 +1,242 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =====================================
+   TAILWIND THEME
+===================================== */
 
 @theme inline {
+  /* Brand */
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
+
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+
+  /* Main UI */
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  /* Status */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  /* Extra palette */
+  --color-pink: var(--pink);
+  --color-pink-deep: var(--pink-deep);
+  --color-green: var(--green);
+  --color-green-light: var(--green-light);
+  --color-mint: var(--mint);
+  --color-white: var(--white);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =====================================
+   LIGHT MODE
+===================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Main colors */
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+
+  --foreground: #111827;
+  --muted: #64748b;
+
+  --border: rgba(15, 23, 42, 0.12);
+  --header-bg: rgba(255, 255, 255, 0.85);
+
+  /* Brand colors */
+  --primary: #3b82f6;
+  --primary-light: #60a5fa;
+  --primary-dark: #1d4ed8;
+
+  --secondary: #06b6d4;
+  --accent: #818cf8;
+
+  /* Status colors */
+  --success: #22c55e;
+  --warning: #fbbf24;
+  --danger: #ef4444;
+
+  /* Particle palette */
+  --blue: #60a5fa;
+  --blue-deep: #3b82f6;
+
+  --pink: #f472b6;
+  --pink-deep: #ec4899;
+
+  --white: #ffffff;
+
+  --green-light: #86efac;
+  --green: #34d399;
+  --mint: #a7f3d0;
+
+  /* Lighting */
+  --light-top: #ffffff;
+  --light-middle: #f1f5f9;
+  --light-bottom: #f8fafc;
+
+  /* Shadows */
+  --shadow-color: rgba(15, 23, 42, 0.12);
+  --shadow-primary: rgba(59, 130, 246, 0.18);
+  --shadow-accent: rgba(129, 140, 248, 0.15);
+}
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+html.dark {
+  color-scheme: dark;
+
+  /* Main colors */
+  --background: #030303;
+  --surface: #0a0a0a;
+  --surface-hover: #111111;
+
+  --foreground: #f8fafc;
+  --muted: #a1a1aa;
+
+  --border: rgba(255, 255, 255, 0.12);
+  --header-bg: rgba(3, 3, 3, 0.82);
+
+  /* Brand colors */
+  --primary: #3b82f6;
+  --primary-light: #60a5fa;
+  --primary-dark: #1d4ed8;
+
+  --secondary: #06b6d4;
+  --accent: #818cf8;
+
+  /* Status colors */
+  --success: #22c55e;
+  --warning: #fbbf24;
+  --danger: #ef4444;
+
+  /* Particle palette */
+  --blue: #60a5fa;
+  --blue-deep: #3b82f6;
+
+  --pink: #f472b6;
+  --pink-deep: #ec4899;
+
+  --white: #ffffff;
+
+  --green-light: #86efac;
+  --green: #34d399;
+  --mint: #a7f3d0;
+
+  /* Lighting */
+  --light-top: #111111;
+  --light-middle: #0a0a0a;
+  --light-bottom: #030303;
+
+  /* Shadows */
+  --shadow-color: rgba(0, 0, 0, 0.45);
+  --shadow-primary: rgba(29, 78, 216, 0.2);
+  --shadow-accent: rgba(129, 140, 248, 0.15);
+}
+
+/* =====================================
+   GLOBAL
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  margin: 0;
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+/* =====================================
+   LIGHTING
+===================================== */
+
+.light-source {
+  background: linear-gradient(
+    to bottom,
+    var(--light-top),
+    var(--light-middle) 45%,
+    var(--surface) 100%
+  );
+
+  border: 1px solid var(--border);
+
+  box-shadow:
+    0 12px 30px -12px var(--shadow-color),
+    0 4px 12px -6px var(--shadow-primary),
+    inset 0 1px 0 var(--light-top);
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.button-primary {
+  background: linear-gradient(
+    110deg,
+    var(--primary-light),
+    var(--primary),
+    var(--accent)
+  );
+
+  color: var(--white);
+
+  box-shadow:
+    0 10px 24px -10px var(--shadow-primary),
+    0 4px 12px -5px var(--shadow-accent);
+}
+
+.button-secondary {
+  background: linear-gradient(to bottom, var(--light-top), var(--surface));
+
+  color: var(--foreground);
+  border: 1px solid var(--border);
+
+  box-shadow:
+    0 8px 20px -12px var(--shadow-color),
+    inset 0 1px 0 var(--light-top);
+}
+
+/* =====================================
+   PARTICLES
+===================================== */
+
+.particle-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =====================================
+   SELECTION
+===================================== */
+
+::selection {
+  background: var(--primary);
+  color: var(--white);
 }
