@@ -1,22 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import ParticleField from "./ParticleField";
 import TypingName from "./TypingName";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-start overflow-hidden bg-background px-6 pt-40 text-center">
-      <ParticleField />
-
-      <div className="relative z-10 flex flex-col items-center">
-        <p className="mb-4 text-lg font-medium tracking-widest text-muted">
+    <section className="relative flex-1 flex min-h-auto flex-col items-center justify-center overflow-hidden  px-5 pb-12 pt-28 text-center sm:px-6 sm:pb-16 sm:pt-32">
+      <div className="relative z-10 flex w-full max-w-5xl flex-col items-center">
+        <p className="mb-3 text-base font-medium tracking-widest text-muted sm:mb-4 sm:text-lg">
           Hello, I'm
         </p>
 
-        <TypingName />
+        <div className="w-full">
+          <TypingName />
+        </div>
 
-        <p className="mt-5 text-xs tracking-wide text-muted sm:text-sm md:text-base">
+        <p className="mt-4 max-w-xl text-xs leading-relaxed tracking-wide text-muted sm:mt-5 sm:text-sm md:text-base">
           Frontend Developer
           <span className="mx-2 text-primary">•</span>
           React Enthusiast
@@ -24,11 +23,11 @@ export default function Hero() {
           Responsive Design
         </p>
 
-        <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
+        <div className="mt-10 flex w-full flex-col items-center justify-center gap-3 min-[380px]:flex-row sm:mt-14 sm:gap-4">
           {/* Start Playing */}
           <Link
             href="/game"
-            className="group flex items-center gap-3 rounded-xl bg-linear-to-r from-primary-light to-primary px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-(color:--shadow-primary) transition-all duration-300 hover:-translate-y-1 hover:brightness-110 active:scale-95"
+            className="group flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-linear-to-r from-primary-light to-primary px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-(color:--shadow-primary) transition-all duration-300 hover:-translate-y-1 hover:brightness-110 active:scale-95 min-[380px]:w-auto sm:px-8"
           >
             Start Playing
             <svg
@@ -50,7 +49,7 @@ export default function Hero() {
           {/* Just Explore */}
           <Link
             href="/explore"
-            className="group flex items-center gap-3 rounded-xl border border-primary/30 bg-foreground/5 px-8 py-3.5 text-sm font-semibold text-foreground backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:bg-primary/10 hover:text-primary active:scale-95"
+            className="group flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-primary/30 bg-foreground/5 px-6 py-3.5 text-sm font-semibold text-foreground backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:bg-primary/10 hover:text-primary active:scale-95 min-[380px]:w-auto sm:px-8"
           >
             Just Explore
             <svg
