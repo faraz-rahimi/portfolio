@@ -1,5 +1,5 @@
-import SkillsMarquee from "./@components/SkillsMarquee";
-import Hero from "./@components/Hero";
+import SkillsMarquee from "./_components/SkillsMarquee";
+import Hero from "./_components/Hero";
 
 export default function Home() {
   return (

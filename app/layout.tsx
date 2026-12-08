@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import ThemeProvider from "./@components/ThemeProvider";
-import Header from "./@components/Header";
-import ParticleField from "./@components/ParticleField";
+import ThemeProvider from "./_components/ThemeProvider";
+import Header from "./_components/Header";
+import ParticleField from "./_components/ParticleField";
 
 export const metadata: Metadata = {
   title: "Faraz Rahimi",
@@ -11,7 +11,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+  modal,
+}: Readonly<{
+  children: React.ReactNode;
+  modal: React.ReactNode;
+}>) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
@@ -20,7 +24,10 @@ export default function RootLayout({
             <ParticleField />
             <Header />
 
-            <div className="relative z-10">{children}</div>
+            <div className="relative z-10">
+              {children}
+              {modal}
+            </div>
           </div>
         </ThemeProvider>
       </body>
