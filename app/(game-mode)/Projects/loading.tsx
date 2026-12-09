@@ -1,4 +1,3 @@
-
 export default function Loading() {
   return (
     <main className="flex min-h-svh items-center justify-center px-4 pb-8 pt-28 sm:px-6 sm:pb-12 sm:pt-32 lg:px-8">
@@ -44,7 +43,7 @@ export default function Loading() {
               className="overflow-hidden rounded-2xl border border-border bg-background/70 shadow-lg"
             >
               {/* Preview */}
-              <div className="relative flex aspect-[16/9] items-center justify-center border-b border-border bg-muted/10">
+              <div className="relative flex aspect-video items-center justify-center border-b border-border bg-muted/10">
                 <div className="size-16 rounded-2xl bg-muted/20 sm:size-20" />
 
                 <div className="absolute left-3 top-3 h-7 w-20 rounded-lg bg-muted/20" />

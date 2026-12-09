@@ -26,7 +26,7 @@ export default function Hero() {
         <div className="mt-10 flex w-full flex-col items-center justify-center gap-3 min-[380px]:flex-row sm:mt-14 sm:gap-4">
           {/* Start Playing */}
           <Link
-            href="/game"
+            href="/About"
             className="group flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-linear-to-r from-primary-light to-primary px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-(color:--shadow-primary) transition-all duration-300 hover:-translate-y-1 hover:brightness-110 active:scale-95 min-[380px]:w-auto sm:px-8"
           >
             Start Playing

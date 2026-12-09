@@ -2,36 +2,19 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import ResetMissions from "@/app/_components/ResetMissons";
 import {
   ArrowLeft,
   ArrowRight,
   Check,
   ExternalLink,
-  ForkKnifeCrossed,
-  GitForkIcon,
   Layers3,
 } from "lucide-react";
 
 import ProgressBar from "../../_components/ProgressBar";
 import { useMissionStore } from "../../_store/Misson";
-
-const projects = [
-  {
-    id: "foodino",
-    title: "Foodino",
-    subtitle: "Restaurant Ordering Website",
-    description:
-      "A responsive restaurant website with an interactive menu and shopping cart.",
-    category: "Shop",
-    status: "Live",
-    technologies: ["React", "TypeScript", "Tailwind CSS"],
-    icon: ForkKnifeCrossed,
-    liveLink: "https://foodino.onrender.com/",
-    githubLink: "https://github.com/faraz-rahimi/restaurant",
-    accent: "from-orange-500/20 via-amber-500/10 to-transparent",
-  },
-];
+import { projects } from "../../_lib/projects";
 
 const filters = ["All", "Shop"];
 
@@ -124,19 +107,25 @@ export default function Projects() {
             return (
               <article
                 key={project.id}
-                className="group overflow-hidden rounded-2xl border border-border bg-background/70 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-primary/40"
+                className="group relative overflow-hidden rounded-2xl border border-border bg-background/70 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
               >
-                {/* Compact Project Preview */}
-                <div
-                  className={`relative flex aspect-16/7 items-center justify-center overflow-hidden border-b border-border bg-linear-to-br ${project.accent}`}
-                >
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
+                <Link
+                  href={`/Projects/${project.id}`}
+                  aria-label={`View ${project.title} project details`}
+                  className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                />
 
-                  <div className="flex size-14 items-center justify-center rounded-xl border border-border bg-background/80 text-primary shadow-lg transition-transform duration-300 group-hover:scale-110">
-                    <ProjectIcon size={27} strokeWidth={1.5} />
+                {/* Minimal Preview */}
+                <div
+                  className={`relative flex aspect-video items-center justify-center overflow-hidden bg-linear-to-br ${project.accent}`}
+                >
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
+
+                  <div className="flex size-16 items-center justify-center rounded-2xl border border-border bg-background/80 text-primary shadow-lg transition-transform duration-300 group-hover:scale-110">
+                    <ProjectIcon size={30} strokeWidth={1.5} />
                   </div>
 
-                  <span className="absolute left-3 top-3 rounded-lg border border-border bg-background/80 px-2.5 py-1 text-[10px] font-semibold text-muted backdrop-blur-sm">
+                  <span className="absolute left-3 top-3 rounded-lg border border-border bg-background/80 px-2.5 py-1 text-[10px] font-semibold text-muted">
                     {project.category}
                   </span>
 
@@ -146,57 +135,44 @@ export default function Projects() {
                   </span>
                 </div>
 
-                {/* Project Information */}
-                <div className="p-4">
-                  <div>
-                    <h2 className="text-lg font-bold text-foreground">
+                {/* Minimal Information */}
+                <div className="relative flex items-center justify-between gap-3 p-4">
+                  <div className="min-w-0">
+                    <h2 className="truncate text-base font-bold text-foreground">
                       {project.title}
                     </h2>
 
-                    <p className="mt-1 text-xs font-medium text-primary">
+                    <p className="mt-1 truncate text-xs text-muted">
                       {project.subtitle}
                     </p>
-
-                    <p className="mt-3 text-xs leading-6 text-muted">
-                      {project.description}
-                    </p>
                   </div>
 
-                  {/* Technologies */}
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {project.technologies.map((technology) => (
-                      <span
-                        key={technology}
-                        className="rounded-md border border-border bg-muted/5 px-2 py-1 text-[10px] font-medium text-muted"
-                      >
-                        {technology}
-                      </span>
-                    ))}
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border text-muted transition-all duration-300 group-hover:border-primary/40 group-hover:bg-primary/10 group-hover:text-primary">
+                    <ArrowRight size={17} />
                   </div>
+                </div>
 
-                  {/* Project Links */}
-                  <div className="mt-4 grid grid-cols-2 gap-2 border-t border-border pt-4">
-                    <a
-                      href={project.githubLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex min-h-10 items-center justify-center gap-2 rounded-lg border border-border px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
-                    >
-                      <GitForkIcon size={15} />
-                      GitHub
-                      <ExternalLink size={12} />
-                    </a>
+                {/* External Links */}
+                <div className="relative z-20 grid grid-cols-2 gap-2 border-t border-border p-3">
+                  <a
+                    href={project.githubLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-9 items-center justify-center gap-2 rounded-lg border border-border px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                  >
+                    GitHub
+                    <ExternalLink size={12} />
+                  </a>
 
-                    <a
-                      href={project.liveLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
-                    >
-                      Live Demo
-                      <ExternalLink size={12} />
-                    </a>
-                  </div>
+                  <a
+                    href={project.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-9 items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+                  >
+                    Live Demo
+                    <ExternalLink size={12} />
+                  </a>
                 </div>
               </article>
             );

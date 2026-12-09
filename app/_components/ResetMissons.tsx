@@ -1,25 +1,26 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { RotateCcw, AlertTriangle, X, ArrowRight } from "lucide-react";
 
 import { useMissionStore } from "../_store/Misson";
 
 export default function ResetMissions() {
   const resetMissions = useMissionStore((state) => state.resetMissions);
+  const router = useRouter();
 
   const [showConfirm, setShowConfirm] = useState(false);
 
   const handleReset = () => {
     resetMissions();
     setShowConfirm(false);
+    router.push("/About");
   };
 
   return (
     <div className="relative flex w-full justify-start">
       <div className="relative">
-        {/* Reset Button */}
-
         <button
           type="button"
           onClick={() => setShowConfirm((prev) => !prev)}
@@ -38,7 +39,6 @@ export default function ResetMissions() {
           />
         </button>
 
-        {/* Expandable Panel */}
         <div
           className={`absolute left-0 top-full z-40 mt-3 w-72 max-w-[calc(100vw-2rem)] origin-top-left transition-all duration-300 ${
             showConfirm
@@ -47,7 +47,6 @@ export default function ResetMissions() {
           }`}
         >
           <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-2xl">
-            {/* Panel Header */}
             <div className="flex items-center justify-between border-b border-border px-4 py-3">
               <div className="flex items-center gap-2">
                 <div className="flex size-8 items-center justify-center rounded-lg bg-red-500/10 text-red-500">
@@ -69,7 +68,6 @@ export default function ResetMissions() {
               </button>
             </div>
 
-            {/* Panel Content */}
             <div className="p-4">
               <p className="text-xs leading-6 text-muted">
                 This will reset all your completed missions. Your progress
