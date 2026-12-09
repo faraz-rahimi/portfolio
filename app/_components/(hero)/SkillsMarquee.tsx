@@ -142,7 +142,7 @@ export default function SkillsMarquee() {
   return (
     <section
       aria-label="Technologies and skills"
-      className="relative mt-auto w-full overflow-hidden border-y border-border py-7"
+      className="relative mt-30 w-full overflow-hidden border-y border-border py-7"
     >
       <div ref={trackRef} className="flex w-max">
         {[0, 1].map((group) => (
