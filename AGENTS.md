@@ -1,9 +1,24 @@
-<!-- BEGIN:nextjs-agent-rules -->
+### categories:
 
-## This is NOT the Next.js you know
+# game mode:
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+game mode folder, \_lib/about \_lib/contact \_lib/skills \_lib/projects.ts,\_components/(modal), \_components/ProgressBar.tsx, \_components/ResetMissons.tsx, \_store/Missons.tsx
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+# explore mode:
 
-<!-- END:nextjs-agent-rules -->
+\_lib/about \_lib/contact \_lib/skills \_lib/projects(\_lib is for both explore and geme mode)
+
+# main page = all - game mode(explore mode is in main page)
+
+## do this for every category:
+
+1. just read the codes and don`t do enything else
+2. if the code is same as another code and does the same delete it.
+3. if one code is used the same every were put it in \_lib folder and import it in two or more files that uses this.
+4. remove the codes that are long but we can replace it with a shorter code and replace it with the shorter version.
+5. remove the codes that do nothing.
+6. make website faster but dont change the ui or the things that the web site does.
+7. debug the codes.,
+8. test the code with the perfect tool.
+
+### don`t change the ui if i didn`t tell you to do it.

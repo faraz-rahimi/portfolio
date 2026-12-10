@@ -46,18 +46,18 @@ export default function AboutContent() {
         </span>
 
         <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-          Hi, I'm Faraz.
+          Hi, I&apos;m Faraz.
         </h1>
 
         <p className="max-w-lg text-sm leading-7 text-muted sm:text-base">
-          I'm a growing mid-level frontend developer focused on building
+          I&apos;m a growing mid-level frontend developer focused on building
           modern, responsive, and user-friendly web experiences.
 
           <br />
           <br />
 
           I mainly work with React, Next.js, TypeScript, and Tailwind CSS.
-          I'm constantly improving my skills and turning ideas into real
+          I&apos;m constantly improving my skills and turning ideas into real
           products.
         </p>
 

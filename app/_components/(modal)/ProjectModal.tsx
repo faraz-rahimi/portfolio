@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { X } from "lucide-react";
 
@@ -11,9 +11,9 @@ type ProjectModalProps = {
 export default function ProjectModal({ children }: ProjectModalProps) {
   const router = useRouter();
 
-  const closeModal = () => {
+  const closeModal = useCallback(() => {
     router.replace("/Projects");
-  };
+  }, [router]);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -31,7 +31,7 @@ export default function ProjectModal({ children }: ProjectModalProps) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
+  }, [closeModal]);
 
   return (
     <div

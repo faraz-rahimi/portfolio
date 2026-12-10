@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import ResetMissions from "@/app/_components/ResetMissons";
+import ResetMissions from "../../_components/ResetMissons";
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 import ProgressBar from "../../_components/ProgressBar";
-import { useMissionStore } from "../../_store/Misson";
+import { useMissionCompleted, useMissionStore } from "../../_store/Misson";
 import { projects } from "../../_lib/projects";
 
 const filters = ["All", "Shop"];
@@ -22,19 +22,14 @@ export default function Projects() {
   const router = useRouter();
   const [activeFilter, setActiveFilter] = useState("All");
 
-  const completed = useMissionStore((state) =>
-    state.missions.some(
-      (mission) => mission.id === "projects" && mission.completed,
-    ),
-  );
+  const completed = useMissionCompleted("projects");
 
   const completeMission = useMissionStore((state) => state.completeMission);
 
-  const filteredProjects = useMemo(() => {
-    if (activeFilter === "All") return projects;
-
-    return projects.filter((project) => project.category === activeFilter);
-  }, [activeFilter]);
+  const filteredProjects =
+    activeFilter === "All"
+      ? projects
+      : projects.filter((project) => project.category === activeFilter);
 
   const handleNextMission = () => {
     if (!completed) {

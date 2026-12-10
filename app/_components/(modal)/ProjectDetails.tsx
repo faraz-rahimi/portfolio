@@ -1,4 +1,4 @@
-import { ExternalLink, GitForkIcon, Check, Layers3 } from "lucide-react";
+import { Check, Layers3 } from "lucide-react";
 import type { Project } from "../../_lib/projects";
 
 type ProjectDetailsProps = {

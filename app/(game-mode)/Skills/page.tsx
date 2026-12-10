@@ -1,22 +1,18 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import ResetMissions from "@/app/_components/ResetMissons";
+import ResetMissions from "../../_components/ResetMissons";
 import { Check, ArrowRight, ArrowLeft } from "lucide-react";
 
-import ProgressBar from "@/app/_components/ProgressBar";
-import { useMissionStore } from "@/app/_store/Misson";
+import ProgressBar from "../../_components/ProgressBar";
+import { useMissionCompleted, useMissionStore } from "../../_store/Misson";
 
 import SkillsContent from "../../_lib/skills/skills";
 
 export default function MissionSkills() {
   const router = useRouter();
 
-  const completed = useMissionStore((state) =>
-    state.missions.some(
-      (mission) => mission.id === "skills" && mission.completed,
-    ),
-  );
+  const completed = useMissionCompleted("skills");
 
   const completeMission = useMissionStore((state) => state.completeMission);
 

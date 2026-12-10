@@ -32,8 +32,8 @@ const contacts = [
 export default function ContactContent() {
   return (
     <section
-      id="#contact"
-      className="min-h-screen w-full bg-background py-12 text-foreground sm:py-16 lg:py-20"
+      id="contact"
+      className="min-h-100 w-full bg-background-blur py-12 text-foreground sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Heading */}
@@ -43,12 +43,12 @@ export default function ContactContent() {
           </span>
 
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-            Let's Connect!
+            Let&apos;s Connect!
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
             Have a question, an idea, or an opportunity to collaborate? Feel
-            free to reach out. I'd be happy to connect with you!
+            free to reach out. I&apos;d be happy to connect with you!
           </p>
         </header>
 

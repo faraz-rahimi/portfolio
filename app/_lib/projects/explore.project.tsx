@@ -12,6 +12,8 @@ import gsap from "gsap";
 
 import { projects } from "../projects";
 
+const CARD_SELECTOR = "[data-project-card]";
+
 export default function ProjectsContent() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -20,24 +22,20 @@ export default function ProjectsContent() {
     const track = trackRef.current;
     if (!track) return;
 
-    const cards = Array.from(
-      track.querySelectorAll<HTMLElement>("[data-project-card]"),
-    );
-
+    const cards = track.querySelectorAll<HTMLElement>(CARD_SELECTOR);
     const center = track.scrollLeft + track.clientWidth / 2;
 
     let nearestIndex = 0;
     let nearestDistance = Infinity;
 
     cards.forEach((card, index) => {
-      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-      const distance = cardCenter - center;
-
+      const distance = card.offsetLeft + card.offsetWidth / 2 - center;
+      const absoluteDistance = Math.abs(distance);
       const progress =
-        1 - Math.min(Math.abs(distance) / (track.clientWidth * 0.8), 1);
+        1 - Math.min(absoluteDistance / (track.clientWidth * 0.8), 1);
 
-      if (Math.abs(distance) < nearestDistance) {
-        nearestDistance = Math.abs(distance);
+      if (absoluteDistance < nearestDistance) {
+        nearestDistance = absoluteDistance;
         nearestIndex = index;
       }
 
@@ -58,36 +56,46 @@ export default function ProjectsContent() {
     const track = trackRef.current;
     if (!track) return;
 
+    // Coalesce bursts of scroll/resize events into one update per frame.
+    let frame = 0;
+    const scheduleUpdate = () => {
+      if (frame) return;
+
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        updateCards();
+      });
+    };
+
     updateCards();
 
-    track.addEventListener("scroll", updateCards, { passive: true });
-    window.addEventListener("resize", updateCards);
+    track.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
 
     return () => {
-      track.removeEventListener("scroll", updateCards);
-      window.removeEventListener("resize", updateCards);
-      gsap.killTweensOf(track.querySelectorAll("[data-project-card]"));
+      cancelAnimationFrame(frame);
+      track.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      gsap.killTweensOf(track.querySelectorAll(CARD_SELECTOR));
     };
   }, [updateCards]);
 
-  const navigate = (direction: -1 | 1) => {
+  const scrollToCard = useCallback((index: number) => {
     const track = trackRef.current;
-    if (!track) return;
+    const card = track?.querySelectorAll<HTMLElement>(CARD_SELECTOR)[index];
 
-    const cards = track.querySelectorAll<HTMLElement>("[data-project-card]");
-
-    const nextIndex = Math.max(
-      0,
-      Math.min(projects.length - 1, activeIndex + direction),
-    );
-
-    const target = cards[nextIndex];
-    if (!target) return;
+    if (!track || !card) return;
 
     track.scrollTo({
-      left: target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2,
+      left: card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2,
       behavior: "smooth",
     });
+  }, []);
+
+  const navigate = (direction: -1 | 1) => {
+    scrollToCard(
+      Math.max(0, Math.min(projects.length - 1, activeIndex + direction)),
+    );
   };
 
   return (
@@ -260,21 +268,7 @@ export default function ProjectsContent() {
                 <button
                   key={project.id}
                   type="button"
-                  onClick={() => {
-                    const track = trackRef.current;
-                    const card = track?.querySelectorAll<HTMLElement>(
-                      "[data-project-card]",
-                    )[index];
-
-                    if (!track || !card) return;
-
-                    track.scrollTo({
-                      left:
-                        card.offsetLeft -
-                        (track.clientWidth - card.offsetWidth) / 2,
-                      behavior: "smooth",
-                    });
-                  }}
+                  onClick={() => scrollToCard(index)}
                   aria-label={`Go to project ${index + 1}`}
                   aria-current={activeIndex === index ? "true" : undefined}
                   className={`h-2 rounded-full transition-all duration-300 ${

@@ -3,19 +3,16 @@
 import { Check, CheckCircle2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-import ProgressBar from "@/app/_components/ProgressBar";
-import { useMissionStore } from "@/app/_store/Misson";
+import ProgressBar from "../../_components/ProgressBar";
+import { useMissionCompleted, useMissionStore } from "../../_store/Misson";
 
 import ContactContent from "../../_lib/contact/contact";
 
 export default function MissionContact() {
   const router = useRouter();
 
-  const missions = useMissionStore((state) => state.missions);
+  const isCompleted = useMissionCompleted("contact");
   const completeMission = useMissionStore((state) => state.completeMission);
-
-  const isCompleted =
-    missions.find((mission) => mission.id === "contact")?.completed ?? false;
 
   const handleComplete = () => {
     if (!isCompleted) {
@@ -54,7 +51,7 @@ export default function MissionContact() {
 
         {isCompleted && (
           <p className="mt-4 text-sm text-primary">
-            Congratulations! You've completed the Contact mission.
+            Congratulations! You&apos;ve completed the Contact mission.
           </p>
         )}
       </div>

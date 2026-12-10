@@ -2,21 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { useMissionStore } from "../_store/Misson";
+import { missions, type MissionId } from "../_lib/missions";
 import { Check, LockKeyhole } from "lucide-react";
-
-const missions = [
-  { id: "about", title: "About Me", route: "/About" },
-  { id: "skills", title: "Skills", route: "/Skills" },
-  { id: "projects", title: "Projects", route: "/Projects" },
-  { id: "contact", title: "Contact", route: "/Contact" },
-];
 
 export default function ProgressBar() {
   const router = useRouter();
 
   const completedMissions = useMissionStore((state) => state.missions);
 
-  const isCompleted = (id: string) =>
+  const isCompleted = (id: MissionId) =>
     completedMissions.some((mission) => mission.id === id && mission.completed);
 
   const completedCount = missions.filter((mission) =>

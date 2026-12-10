@@ -37,7 +37,7 @@ export default function ParticleField() {
     let height = 0;
     let mouseX = -1000;
     let mouseY = -1000;
-    let particles: Particle[] = [];
+    const particles: Particle[] = [];
     let bounds = canvas.getBoundingClientRect();
 
     const reducedMotion = window.matchMedia(
@@ -91,9 +91,8 @@ export default function ParticleField() {
       }
     };
 
+    // The canvas is position: fixed, so its bounds only change on resize.
     const handlePointerMove = (event: PointerEvent) => {
-      bounds = canvas.getBoundingClientRect();
-
       mouseX = event.clientX - bounds.left;
       mouseY = event.clientY - bounds.top;
     };
@@ -101,10 +100,6 @@ export default function ParticleField() {
     const resetPointer = () => {
       mouseX = -1000;
       mouseY = -1000;
-    };
-
-    const handlePointerLeave = () => {
-      resetPointer();
     };
 
     const render = () => {
@@ -162,8 +157,10 @@ export default function ParticleField() {
     }
 
     window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", handlePointerMove);
-    window.addEventListener("pointerleave", handlePointerLeave);
+    window.addEventListener("pointermove", handlePointerMove, {
+      passive: true,
+    });
+    window.addEventListener("pointerleave", resetPointer);
     window.addEventListener("pointerup", resetPointer);
     window.addEventListener("pointercancel", resetPointer);
 
@@ -172,7 +169,7 @@ export default function ParticleField() {
 
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("pointerleave", handlePointerLeave);
+      window.removeEventListener("pointerleave", resetPointer);
       window.removeEventListener("pointerup", resetPointer);
       window.removeEventListener("pointercancel", resetPointer);
     };

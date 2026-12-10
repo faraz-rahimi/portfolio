@@ -1,23 +1,23 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 
+import { missions, type MissionId } from "../_lib/missions";
+
 type Mission = {
-  id: string;
+  id: MissionId;
   completed: boolean;
 };
 
 type MissionStore = {
   missions: Mission[];
-  completeMission: (id: string) => void;
+  completeMission: (id: MissionId) => void;
   resetMissions: () => void;
 };
 
-const initialMissions: Mission[] = [
-  { id: "about", completed: false },
-  { id: "skills", completed: false },
-  { id: "projects", completed: false },
-  { id: "contact", completed: false },
-];
+const initialMissions: Mission[] = missions.map(({ id }) => ({
+  id,
+  completed: false,
+}));
 
 export const useMissionStore = create<MissionStore>()(
   persist(
@@ -39,3 +39,9 @@ export const useMissionStore = create<MissionStore>()(
     },
   ),
 );
+
+/** True once the given mission is completed. */
+export const useMissionCompleted = (id: MissionId) =>
+  useMissionStore((state) =>
+    state.missions.some((mission) => mission.id === id && mission.completed),
+  );

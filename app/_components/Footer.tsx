@@ -1,8 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { ArrowUp, Mail, ArrowUpRight, GitForkIcon, Link2 } from "lucide-react";
+
+import useMounted from "../_lib/useMounted";
+
+const subscribeToScroll = (onChange: () => void) => {
+  window.addEventListener("scroll", onChange, { passive: true });
+
+  return () => window.removeEventListener("scroll", onChange);
+};
+
+const hasScrolled = () => window.scrollY > 300;
 
 const navigation = [
   { label: "About", href: "#about" },
@@ -12,26 +22,14 @@ const navigation = [
 ];
 
 export default function Footer() {
-  const [showTop, setShowTop] = useState(false);
-  const [year, setYear] = useState(2026);
+  const mounted = useMounted();
+  const showTop = useSyncExternalStore(
+    subscribeToScroll,
+    hasScrolled,
+    () => false,
+  );
 
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-
-    const handleScroll = () => {
-      setShowTop(window.scrollY > 300);
-    };
-
-    handleScroll();
-
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+  const year = mounted ? new Date().getFullYear() : 2026;
 
   const scrollToTop = () => {
     window.scrollTo({

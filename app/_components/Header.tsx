@@ -1,25 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useTheme } from "next-themes";
 import { Moon, Sun, Mail } from "lucide-react";
 
+import useMounted from "../_lib/useMounted";
+
 export default function Header() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
 
   const isDark = theme === "dark";
 
-  const contactRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    setMounted(true);
-
-    contactRef.current = document.getElementById("#contact");
-  }, []);
-
   const scrollToContact = () => {
-    contactRef.current?.scrollIntoView({
+    document.getElementById("contact")?.scrollIntoView({
       behavior: "smooth",
       block: "start",
     });
@@ -35,13 +29,13 @@ export default function Header() {
         className="flex items-center justify-between rounded-full border px-5 py-3 backdrop-blur-xl transition-colors duration-300 md:px-10"
       >
         {/* Logo */}
-        <a href="/" className="flex shrink-0 items-center gap-4">
+        <Link href="/" className="flex shrink-0 items-center gap-4">
           <span className="bg-linear-to-br from-primary-light via-primary to-accent bg-clip-text text-4xl font-black italic text-transparent">
             R
           </span>
 
           <span className="text-lg font-semibold text-foreground">Rahimi</span>
-        </a>
+        </Link>
 
         {/* Navigation */}
         <div className="flex items-center gap-3 md:gap-7">

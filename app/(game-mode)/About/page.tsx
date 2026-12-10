@@ -3,20 +3,16 @@
 import { useRouter } from "next/navigation";
 import { Check, ArrowRight } from "lucide-react";
 
-import ResetMissions from "@/app/_components/ResetMissons";
-import ProgressBar from "@/app/_components/ProgressBar";
-import { useMissionStore } from "@/app/_store/Misson";
+import ResetMissions from "../../_components/ResetMissons";
+import ProgressBar from "../../_components/ProgressBar";
+import { useMissionCompleted, useMissionStore } from "../../_store/Misson";
 
 import AboutContent from "../../_lib/about/about";
 
 export default function MissionAbout() {
   const router = useRouter();
 
-  const completed = useMissionStore((state) =>
-    state.missions.some(
-      (mission) => mission.id === "about" && mission.completed,
-    ),
-  );
+  const completed = useMissionCompleted("about");
 
   const completeMission = useMissionStore((state) => state.completeMission);
 

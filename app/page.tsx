@@ -11,11 +11,11 @@ export default function Home() {
       <Hero />
 
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:gap-8 sm:px-6 sm:py-8 [&>section]:py-6! [&>section]:sm:py-8!">
-        <div id="#About" className="scale-[0.95] origin-top">
+        <div id="about" className="scale-[0.95] origin-top">
           <About />
         </div>
 
-        <div className="scale-[0.95] origin-top">
+        <div id="skills" className="scale-[0.95] origin-top">
           <SkillsContent />
         </div>
 
