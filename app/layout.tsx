@@ -18,6 +18,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta
+          name="google-site-verification"
+          content="rBzWf6lz-iukbvUPhwC8bOH4SLUZ5lETa2GChJWn5Nc"
+        />
+      </head>
       <body>
         <ThemeProvider>
           <div className="relative isolate min-h-screen">
