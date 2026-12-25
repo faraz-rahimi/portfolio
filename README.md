@@ -1,36 +1,141 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Faraz Rahimi — Developer Portfolio
 
-## Getting Started
+🌐 **Live Website:** [faraz-rahimi-portfolio.onrender.com](https://faraz-rahimi-portfolio.onrender.com)
 
-First, run the development server:
+A modern, responsive developer portfolio built with Next.js, React, TypeScript, and Tailwind CSS.
+
+The portfolio features a game-inspired experience where visitors can explore my background, skills, and projects through interactive missions or browse everything freely.
+
+## ✨ Features
+
+- **Interactive Experience:** Discover my portfolio through a mission-based journey.
+- **Explore Mode:** Browse all sections without completing missions.
+- **Responsive Design:** Optimized for mobile, tablet, and desktop devices.
+- **Dark & Light Themes:** Switch between themes with persistent preferences.
+- **Smooth Animations:** Interactive animations powered by GSAP.
+- **Particle Background:** Dynamic visual effects for a more engaging experience.
+- **Mission System:** Track progress through different portfolio sections.
+- **Persistent Progress:** Save mission completion using local storage.
+- **Modern UI:** Clean design with a game-inspired visual style.
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | React framework |
+| React | UI development |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling |
+| Zustand | State management |
+| GSAP | Animations |
+| next-themes | Theme management |
+| Lucide React | Icons |
+
+## 📁 Project Structure
+
+```text
+portfolio/
+├── public/
+│   └── assets/
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   └── ...
+│   ├── components/
+│   ├── hooks/
+│   ├── store/
+│   └── ...
+├── package.json
+└── README.md
+```
+
+## 🚀 Getting Started
+
+Follow these steps to run the project locally.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/faraz-rahimi/portfolio.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd portfolio
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 5. Open the website
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Visit:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+http://localhost:3000
+```
 
-## Learn More
+## 📌 Featured Projects
 
-To learn more about Next.js, take a look at the following resources:
+### Foodino
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+A restaurant website with a modern interface and interactive features.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Features:**
+- Menu browsing
+- Shopping cart
+- User authentication
+- Persian and English language support
+- Responsive design
 
-## Deploy on Vercel
+**Technologies:** React, TypeScript, Tailwind CSS
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Live Demo:** https://foodino.onrender.com/
+- **GitHub:** https://github.com/faraz-rahimi/restaurant
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 👨‍💻 About Me
+
+I'm Faraz Rahimi, a frontend developer passionate about building modern, interactive, and user-friendly web applications.
+
+My main focus is frontend development, especially React and Next.js. I enjoy solving problems, learning new technologies, and transforming design ideas into functional websites.
+
+I'm continuously working to improve my programming skills and build better web experiences.
+
+## 📚 Skills
+
+- HTML
+- CSS
+- JavaScript
+- TypeScript
+- React
+- Next.js
+- Tailwind CSS
+- Zustand
+- Git
+
+## 📬 Contact
+
+- **Email:** fwebstack@gmail.com
+- **GitHub:** [faraz-rahimi](https://github.com/faraz-rahimi)
+- **LinkedIn:** [Faraz Rahimi](https://linkedin.com/in/faraz-rahimi-ab8560414/)
+
+## 📄 License
+
+This project is created for personal portfolio purposes.
+
+---
+
+<p align="center">
+  Designed & Developed by <strong>Faraz Rahimi</strong>
+</p>
