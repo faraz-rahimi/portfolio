@@ -20,6 +20,10 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta
+          name="description"
+          content="Explore the portfolio of Faraz Rahimi, a Frontend Developer specializing in React, Next.js, JavaScript, TypeScript, and Tailwind CSS. Discover my projects, skills, and web development journey."
+        />
+        <meta
           name="google-site-verification"
           content="rBzWf6lz-iukbvUPhwC8bOH4SLUZ5lETa2GChJWn5Nc"
         />
